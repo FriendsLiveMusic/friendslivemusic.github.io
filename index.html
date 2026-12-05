@@ -612,7 +612,7 @@ document.querySelectorAll('.video-frame[data-youtube-id]').forEach(function(f){
 	var t=f.getAttribute('data-title')||'Vidéo Friends';
 	f.innerHTML='<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="'+t+'" loading="lazy"><button type="button" aria-label="Lire la vidéo : '+t+'"></button>';
 	f.querySelector('button').addEventListener('click',function(){
-		f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+		f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+t+'" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
 	});
 });
 
