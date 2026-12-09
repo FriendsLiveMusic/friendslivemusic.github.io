@@ -492,10 +492,8 @@
 							</div>
 						</header>
 						
-						<form method="post" action="https://formsubmit.co/friendsletrio90@gmail.com" class="contact-form" id="devis-form">
+						<form method="post" action="https://formspree.io/f/xnpvjdyr" class="contact-form" id="devis-form">
 							<input type="hidden" name="_subject" value="Nouvelle demande de devis - Friends Live Music">
-							<input type="hidden" name="_template" value="table">
-							<input type="hidden" name="_next" value="https://friendslivemusic.github.io/merci.html">
 							
 							<div class="row gtr-uniform">
 								<div class="col-6 col-12-xsmall">
@@ -626,8 +624,8 @@
 		var data={}; new FormData(form).forEach(function(v,k){ data[k]=v; });
 		var ctrl=window.AbortController?new AbortController():null;
 		var t=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
-		fetch('https://formsubmit.co/ajax/friendsletrio90@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
-			.then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success)==='true'; }); })
+		fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+			.then(function(r){ return r.ok; })
 			.then(function(ok){ clearTimeout(t); if(ok){ window.location.href='merci.html'; } else { secours(); } })
 			.catch(function(){ clearTimeout(t); secours(); });
 	});
