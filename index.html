@@ -492,7 +492,7 @@
 							</div>
 						</header>
 						
-						<form method="post" action="https://formsubmit.co/friendsletrio90@gmail.com" class="contact-form">
+						<form method="post" action="https://formsubmit.co/friendsletrio90@gmail.com" class="contact-form" id="devis-form">
 							<input type="hidden" name="_subject" value="Nouvelle demande de devis - Friends Live Music">
 							<input type="hidden" name="_template" value="table">
 							<input type="hidden" name="_next" value="https://friendslivemusic.github.io/merci.html">
@@ -529,7 +529,12 @@
 									<textarea name="message" id="message" placeholder="Décrivez le mariage de vos rêves..." rows="5"></textarea>
 								</div>
 								<div class="col-12" style="text-align: center; margin-top: 2em;">
-									<button type="submit" class="primary">Obtenir mon devis personnalisé gratuit</button>
+									<button type="submit" class="primary" id="devis-submit">Obtenir mon devis personnalisé gratuit</button>
+									<div id="devis-secours" role="alert" hidden style="margin-top: 1.5em; padding: 1.4em; background: #fff; border-left: 3px solid var(--color-champagne); border-radius: 4px; text-align: center;">
+										<p style="margin-bottom: 1em !important; font-weight: 600;">Oups, notre formulaire rencontre un souci technique.<br>Votre demande n'est pas perdue : envoyez-la-nous en un clic sur WhatsApp, elle est déjà remplie.</p>
+										<a href="#contact" id="devis-wa" class="button" style="margin: 0.3em; background-color: var(--color-sauge) !important; color: #fff !important; box-shadow: none !important;"><i class="icon brands fa-whatsapp"></i> Envoyer sur WhatsApp</a>
+										<a href="https://ig.me/m/friendsmusique" target="_blank" rel="noopener" class="button" style="margin: 0.3em;"><i class="icon brands fa-instagram"></i> Ou par Instagram</a>
+									</div>
 									<p style="font-size: 0.8em !important; opacity: 0.7; margin-top: 1em !important;">Vos informations servent uniquement à répondre à votre demande. Elles ne sont ni revendues ni cédées.</p>
 								</div>
 							</div>
@@ -599,6 +604,35 @@
 				document.body.style.overflow = 'auto'; // Réactive le scroll du site
 			}
 		
+// Formulaire de devis : envoi sans quitter la page, avec secours WhatsApp si le service d'envoi est en panne
+(function(){
+	var form=document.getElementById('devis-form'); if(!form || !window.fetch) return;
+	var btn=document.getElementById('devis-submit'), box=document.getElementById('devis-secours'), wa=document.getElementById('devis-wa');
+	var label=btn.textContent;
+	function secours(){
+		var f=form.elements, sel=f.formule;
+		var txt="Bonjour, je vous contacte depuis le site de Friends (le formulaire n'a pas fonctionné).\n"
+			+"Nom : "+f.name.value+"\nE-mail : "+f.email.value+"\nDate : "+f.date.value+"\nLieu : "+f.location.value
+			+"\nFormule : "+(sel.selectedIndex>0?sel.options[sel.selectedIndex].text:"")
+			+(f.message.value?"\nMessage : "+f.message.value:"");
+		wa.href='https://wa.me/'+atob('MzM2MjkzOTIxNTA=')+'?text='+encodeURIComponent(txt);
+		wa.target='_blank'; wa.rel='noopener';
+		box.hidden=false; btn.disabled=false; btn.textContent=label;
+		box.scrollIntoView({behavior:'smooth',block:'center'});
+	}
+	form.addEventListener('submit',function(e){
+		e.preventDefault();
+		box.hidden=true; btn.disabled=true; btn.textContent='Envoi en cours…';
+		var data={}; new FormData(form).forEach(function(v,k){ data[k]=v; });
+		var ctrl=window.AbortController?new AbortController():null;
+		var t=setTimeout(function(){ if(ctrl) ctrl.abort(); },15000);
+		fetch('https://formsubmit.co/ajax/friendsletrio90@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
+			.then(function(r){ return r.json().then(function(j){ return r.ok && String(j.success)==='true'; }); })
+			.then(function(ok){ clearTimeout(t); if(ok){ window.location.href='merci.html'; } else { secours(); } })
+			.catch(function(){ clearTimeout(t); secours(); });
+	});
+})();
+
 // Téléphone et WhatsApp : numéro reconstitué par le navigateur (moins exposé aux robots)
 document.querySelectorAll('.js-call,.js-wa').forEach(function(a){
 	var n=atob(a.getAttribute('data-n'));
