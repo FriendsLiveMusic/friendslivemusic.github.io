@@ -779,3 +779,13 @@
 	.page-hero { padding: 4em 1.5em 3.5em 1.5em; }
 	.page-hero h1 { font-size: 1.5em !important; }
 }
+
+/* Prix des formules : toujours sur sa propre ligne, jamais coupé */
+.card-price {
+	display: block;
+	margin-top: 0.35em;
+	font-size: 1.15em;
+	letter-spacing: 1px;
+	color: var(--color-sauge) !important;
+	white-space: nowrap;
+}
